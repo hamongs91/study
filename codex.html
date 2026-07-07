@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>송사무장의 부동산 경매 완벽 가이드</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;800&display=swap');
+        body { font-family: 'Pretendard', sans-serif; background-color: #0f172a; color: #f8fafc; }
+        .chart-container { position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; height: 300px; max-height: 400px; }
+        @media (min-width: 768px) { .chart-container { height: 350px; } }
+        .card { background-color: #1e293b; border-radius: 1rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); transition: transform 0.3s ease; }
+        .card:hover { transform: translateY(-5px); }
+        .step-node { position: relative; padding: 1.5rem; background: #334155; border-left: 4px solid #ff007f; border-radius: 0.5rem; }
+        .step-node::after { content: '↓'; position: absolute; bottom: -25px; left: 20px; color: #ff007f; font-size: 1.5rem; }
+        .step-node:last-child::after { content: ''; }
+        .highlight-pink { color: #ff007f; }
+        .highlight-blue { color: #00e5ff; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+<!-- 
+  [Color Palette: Energetic & Playful]
+  - Main Accent: #FF007F (Vibrant Pink)
+  - Secondary Accent: #00E5FF (Electric Blue)
+  - Base Dark: #0F172A (Deep Navy)
+  - Surface: #1E293B (Slate)
+-->
+
+<!-- 
+  [Implementation Plan]
+  1. Introduction: Hook with 'Resell' concept.
+  2. Section 1 (The Essence): Comparative Bar Chart showing Auction vs General Sale metrics.
+  3. Section 2 (Selection): Donut Chart for "Treasure Hunting" success factors.
+  4. Section 3 (Rights Analysis): Visual CSS-based flowchart for the 4-Step process.
+  5. Section 4 (Interior): Radar Chart showing the weight of 'Women's Choice' zones (Kitchen, Bath, Lighting).
+  6. Section 5 (Financial Leverage): Stacked Bar Chart comparing Asset Growth with Good vs Bad Debt.
+  7. Conclusion: Call to action with motivational quote.
+
+  [Visualization Justification]
+  - Bar Chart: Best for comparing categorical differences (General vs Auction).
+  - Donut Chart: Effective for showing the composition of treasure selection criteria.
+  - Flowchart (HTML/CSS): Represents sequential logic without SVG complexity.
+  - Radar Chart: Ideal for multi-variable analysis (Interior focus points).
+  - Stacked Bar: Visualizes the cumulative effect of asset growth through leverage.
+  - NO SVG & NO MERMAID JS used. All charts are Canvas-based.
+-->
+
+<div class="max-w-6xl mx-auto">
+    <!-- Header -->
+    <header class="text-center py-12 mb-12">
+        <h1 class="text-4xl md:text-6xl font-extrabold mb-4">
+            <span class="highlight-pink">부동산 경매</span> 완벽 로드맵
+        </h1>
+        <p class="text-xl text-slate-400">24년 경력 베테랑 <span class="highlight-blue">송사무장</span>의 돈 벌어주는 집 찾기 기술</p>
+    </header>
+
+    <!-- Section 1: Essence -->
+    <section class="mb-16">
+        <div class="card p-8">
+            <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <span class="mr-3">🚀</span> 1. 경매의 본질: 리셀(Resell)의 마법
+            </h2>
+            <p class="mb-8 text-slate-300 leading-relaxed">
+                경매는 단순한 매매가 아니라 '특별 할인 줄서기'입니다. 시세보다 저렴하게 낙찰받아 가치를 높여 파는 리셀의 원리를 이해하는 것이 수익의 핵심입니다. 일반 매매와 달리 낙찰 즉시 '안전마진'을 확보할 수 있습니다.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="chart-container">
+                    <canvas id="essenceChart"></canvas>
+                </div>
+                <div class="space-y-4">
+                    <div class="p-4 bg-slate-800 rounded-lg border-r-4 border-pink-500">
+                        <h4 class="font-bold text-pink-500">안전마진 확보</h4>
+                        <p class="text-sm">낙찰가와 시세의 차이가 즉각적인 수익이 됩니다.</p>
+                    </div>
+                    <div class="p-4 bg-slate-800 rounded-lg border-r-4 border-blue-500">
+                        <h4 class="font-bold text-blue-500">미래 가치 중심</h4>
+                        <p class="text-sm">현재의 낡은 모습이 아닌 판매 가격을 먼저 봅니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Selection -->
+    <section class="mb-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="card p-8">
+                <h2 class="text-2xl font-bold mb-6 flex items-center">
+                    <span class="mr-3">💎</span> 2. 보물 물건 찾는 법
+                </h2>
+                <p class="mb-6 text-slate-300">
+                    지워지지 않는 '문신 부동산'을 피해야 합니다. 초보는 깨끗한 집을 찾지만, 고수는 허름한 집에서 보물을 발견합니다. 경쟁이 적은 곳에 기회가 있습니다.
+                </p>
+                <div class="chart-container">
+                    <canvas id="selectionChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="card p-8">
+                <h2 class="text-2xl font-bold mb-6 flex items-center">
+                    <span class="mr-3">⚖️</span> 3. 권리분석 4단계
+                </h2>
+                <p class="mb-6 text-slate-300">
+                    권리분석은 수익을 지키는 최소한의 안전장치입니다. 다음 4단계만 거치면 모든 권리는 '세탁'됩니다.
+                </p>
+                <div class="space-y-6">
+                    <div class="step-node">
+                        <span class="font-bold block text-pink-500 text-xs mb-1 uppercase">Step 01</span>
+                        <p class="font-semibold text-lg">말소기준권리 찾기</p>
+                        <p class="text-sm text-slate-400">근저당, 압류 등 등기부상 기준점 파악</p>
+                    </div>
+                    <div class="step-node">
+                        <span class="font-bold block text-pink-500 text-xs mb-1 uppercase">Step 02</span>
+                        <p class="font-semibold text-lg">앞선 권리 확인</p>
+                        <p class="text-sm text-slate-400">기준점보다 빠른 가처분 등 위험요소 체크</p>
+                    </div>
+                    <div class="step-node">
+                        <span class="font-bold block text-pink-500 text-xs mb-1 uppercase">Step 03</span>
+                        <p class="font-semibold text-lg">임차인 점검</p>
+                        <p class="text-sm text-slate-400">대항력 있는 임차인의 보증금 인수 여부</p>
+                    </div>
+                    <div class="step-node">
+                        <span class="font-bold block text-pink-500 text-xs mb-1 uppercase">Step 04</span>
+                        <p class="font-semibold text-lg">매각물건명세서 최종확인</p>
+                        <p class="text-sm text-slate-400">법원 공식 문서의 '비고'란 집중 분석</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Interior & Strategy -->
+    <section class="mb-16">
+        <div class="card p-8">
+            <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <span class="mr-3">🎨</span> 4. 인테리어: 가치 극대화 전략
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <p class="mb-6 text-slate-300">
+                        "결정권의 95%는 여성에게 있다." <br>
+                        여성의 마음을 사로잡는 3대 핵심 구역(주방, 욕실, 조명)에 집중 투자하여 부동산 가치를 즉각적으로 올리는 '포인트 성형'을 실시하세요.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="text-pink-500 mr-2">✔</span>
+                            <span><b>주방 & 욕실:</b> 청결과 모던함의 상징</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-pink-500 mr-2">✔</span>
+                            <span><b>조명:</b> 전체 분위기를 결정하는 가성비 요소</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-pink-500 mr-2">✔</span>
+                            <span><b>홈스타일링:</b> 소품만으로도 프리미엄 창출</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="chart-container">
+                    <canvas id="interiorChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Finance -->
+    <section class="mb-16">
+        <div class="card p-8">
+            <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <span class="mr-3">💰</span> 5. 금융 레버리지: 좋은 빚의 힘
+            </h2>
+            <p class="mb-8 text-slate-300">
+                대출은 자산 증식의 시간을 단축하는 지렛대입니다. 임차인이 이자를 충당하는 '자산 증식형 대출'은 부자가 되는 가장 빠른 길입니다.
+            </p>
+            <div class="chart-container" style="max-width: 800px; height: 400px;">
+                <canvas id="financeChart"></canvas>
+            </div>
+            <div class="mt-8 text-center text-sm text-slate-400">
+                ※ 좋은 대출은 자산의 가치를 높이고, 나쁜 대출은 월급을 갉아먹습니다.
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion -->
+    <footer class="text-center py-20 bg-gradient-to-t from-pink-900/20 to-transparent rounded-3xl">
+        <h3 class="text-3xl font-bold mb-6 italic">"세상에서 가장 가난한 사람은<br>공부만 하는 게으른 사람입니다."</h3>
+        <p class="text-lg text-slate-300 mb-8">단 1건의 낙찰 경험이 인생을 바꿀 확신을 줄 것입니다. 지금 바로 시세 조사부터 시작하세요!</p>
+        <div class="inline-block px-8 py-4 bg-pink-600 hover:bg-pink-500 rounded-full font-bold text-xl cursor-pointer transition shadow-lg shadow-pink-500/20">
+            모의 입찰 시작하기
+        </div>
+    </footer>
+</div>
+
+<script>
+    // Standard Multi-line Label Processor (16 chars)
+    function wrapLabel(label) {
+        if (typeof label !== 'string') return label;
+        const words = label.split(' ');
+        const lines = [];
+        let currentLine = '';
+        words.forEach(word => {
+            if ((currentLine + word).length > 16) {
+                lines.push(currentLine.trim());
+                currentLine = word + ' ';
+            } else {
+                currentLine += word + ' ';
+            }
+        });
+        lines.push(currentLine.trim());
+        return lines;
+    }
+
+    // Required Tooltip Config
+    const tooltipConfig = {
+        callbacks: {
+            title: function(tooltipItems) {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            }
+        }
+    };
+
+    // 1. Essence Chart (Bar)
+    new Chart(document.getElementById('essenceChart'), {
+        type: 'bar',
+        data: {
+            labels: [wrapLabel('일반 매매 (백화점 정가)'), wrapLabel('부동산 경매 (특별 할인)')],
+            datasets: [{
+                label: '매수 경쟁도',
+                data: [90, 30],
+                backgroundColor: '#334155'
+            }, {
+                label: '낙찰 즉시 수익률',
+                data: [5, 45],
+                backgroundColor: '#ff007f'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { labels: { color: '#f8fafc' } },
+                tooltip: tooltipConfig
+            },
+            scales: {
+                y: { grid: { color: '#334155' }, ticks: { color: '#f8fafc' } },
+                x: { ticks: { color: '#f8fafc' } }
+            }
+        }
+    });
+
+    // 2. Selection Chart (Donut)
+    new Chart(document.getElementById('selectionChart'), {
+        type: 'doughnut',
+        data: {
+            labels: [wrapLabel('확실한 입지 수요'), wrapLabel('지상층 선호'), wrapLabel('나홀로 아파트/빌라')],
+            datasets: [{
+                data: [50, 30, 20],
+                backgroundColor: ['#ff007f', '#00e5ff', '#6200ea'],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom', labels: { color: '#f8fafc', padding: 20 } },
+                tooltip: tooltipConfig
+            }
+        }
+    });
+
+    // 4. Interior Chart (Radar)
+    new Chart(document.getElementById('interiorChart'), {
+        type: 'radar',
+        data: {
+            labels: ['주방 가치', '욕실 청결', '조명 분위기', '도배/장판', '외부 샷시'],
+            datasets: [{
+                label: '가치 향상 기여도',
+                data: [95, 90, 85, 60, 70],
+                borderColor: '#ff007f',
+                backgroundColor: 'rgba(255, 0, 127, 0.2)',
+                pointBackgroundColor: '#ff007f'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: tooltipConfig
+            },
+            scales: {
+                r: {
+                    angleLines: { color: '#334155' },
+                    grid: { color: '#334155' },
+                    pointLabels: { color: '#f8fafc', font: { size: 12 } },
+                    ticks: { display: false }
+                }
+            }
+        }
+    });
+
+    // 5. Finance Chart (Stacked Bar)
+    new Chart(document.getElementById('financeChart'), {
+        type: 'bar',
+        data: {
+            labels: [wrapLabel('나쁜 대출 (소비)'), wrapLabel('좋은 대출 (자산)')],
+            datasets: [{
+                label: '원금 지출',
+                data: [100, 20],
+                backgroundColor: '#334155'
+            }, {
+                label: '미래 자산 성장',
+                data: [-20, 180],
+                backgroundColor: '#00e5ff'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            indexAxis: 'y',
+            plugins: {
+                legend: { position: 'top', labels: { color: '#f8fafc' } },
+                tooltip: tooltipConfig
+            },
+            scales: {
+                x: { grid: { color: '#334155' }, ticks: { color: '#f8fafc' } },
+                y: { ticks: { color: '#f8fafc' } }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
